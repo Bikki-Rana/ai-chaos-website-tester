@@ -17,9 +17,21 @@ def _sender() -> str:
     return (settings.mail_from or settings.smtp_user).strip()
 
 
+def _reset_html(text):
+    link = next((w for w in text.split() if w.startswith("http")), "")
+    return f"""<div style="background:#0b0c0e;padding:32px;font-family:Arial,sans-serif">
+<div style="max-width:480px;margin:auto;background:#141518;border-radius:12px;padding:32px;color:#e8e9eb">
+<h2 style="margin:0 0 16px;color:#ffffff">AI Chaos Tester</h2>
+<p>We received a request to reset your password.</p>
+<p style="margin:28px 0"><a href="{link}" style="background:#ffffff;color:#0b0c0e;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Reset password</a></p>
+<p style="color:#9a9da3;font-size:13px">This link expires in 30 minutes and works once. If you did not ask for this, ignore this email.</p>
+</div></div>"""
+
+
+
 def _send_resend(to: str, subject: str, text: str) -> None:
     payload = json.dumps(
-        {"from": _sender(), "to": [to], "subject": subject, "text": text}
+        {"from": _sender(), "to": [to], "subject": subject, "text": text, "html": _reset_html(text)}
     ).encode("utf-8")
     req = urllib.request.Request(
         "https://api.resend.com/emails",
