@@ -84,9 +84,9 @@ async def send_email(to: str, subject: str, text: str) -> bool:
 async def send_reset_email(to: str, link: str) -> None:
     subject = "Reset your AI Chaos Tester password"
     text = (
-        "Someone asked to reset the password for this account.\n\n"
+        "Hello,\n\nWe received a request to reset your AI Chaos Tester password.\n\n"
         f"Reset it here (the link expires in 30 minutes):\n{link}\n\n"
-        "If you did not ask for this, you can ignore this email."
+        "If you did not ask for this, please ignore this email.\n\nThanks,\nAI Chaos Tester Team"
     )
     if not mail_configured():
         logger.warning("Email is not configured. Password reset link below", to=to, link=link)

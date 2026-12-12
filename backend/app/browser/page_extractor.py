@@ -1,4 +1,4 @@
-﻿"""Playwright-based page extraction engine.
+"""Playwright-based page extraction engine.
 
 Accepts a URL, opens Chromium, loads the page, and extracts:
 - Page metadata (URL, title)
@@ -74,7 +74,7 @@ async def _extract_elements(page: Page) -> dict:
                 parts.unshift(part);
                 node = node.parentNode;
             }
-            return parts.join(' > ').substring(0, 200);
+            return parts.join(' > ');
         }
 
         function isVisible(el) {
