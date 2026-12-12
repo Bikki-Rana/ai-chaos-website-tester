@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.failure import Failure
 from app.models.action import Action
-from app.models.test_run import TestRun
+from app.models.test_run import TestRun; from app.models.project import Project
 
 async def generate_reproduction_script(db: AsyncSession, failure_id: str) -> str:
     """
@@ -63,7 +63,7 @@ async def generate_reproduction_script(db: AsyncSession, failure_id: str) -> str
         run = res_run.scalars().first()
         if run:
             lines.append(f"        # Initial navigation fallback")
-            lines.append(f"        await page.goto('{run.base_url}', wait_until='domcontentloaded')")
+            lines.append(f"        await page.goto('{(await db.get(Project, run.project_id)).url}', wait_until='domcontentloaded')")
             lines.append(f"        await asyncio.sleep(1)")
             lines.append("")
 
