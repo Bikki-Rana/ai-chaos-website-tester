@@ -32,10 +32,10 @@ async def run_agent_loop(
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(
             headless=headless,
-            args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"],
+            args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled", "--disable-gpu", "--blink-settings=imagesEnabled=false", "--js-flags=--max-old-space-size=256", "--renderer-process-limit=1"],
         )
         context: BrowserContext = await browser.new_context(
-            viewport={"width": 1280, "height": 800},
+            viewport={"width": 1024, "height": 640},
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) ChaosBot/0.1",
         )
         page: Page = await context.new_page()
@@ -139,7 +139,7 @@ async def run_agent_loop(
             screenshot_path = None
             try:
                 ss_path = ss_dir / f"step_{actions_executed}.png"
-                await page.screenshot(path=str(ss_path), full_page=True)
+                await page.screenshot(path=str(ss_path), full_page=False)
                 screenshot_path = str(ss_path)
             except Exception as exc:
                 errors.append(f"Screenshot error: {exc}")
